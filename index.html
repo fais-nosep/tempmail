@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TempMail Premium</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="loading-screen" class="glass-overlay">
+        <div class="loader"></div>
+    </div>
+
+    <div id="maintenance-screen" class="glass-overlay hidden">
+        <div class="maintenance-content glass-panel">
+            <i class="fa-solid fa-lock fa-3x lock-anim"></i>
+            <h2>SEDANG PERBAIKAN</h2>
+            <p>Website sedang dalam proses maintenance. Silakan kembali beberapa saat lagi.</p>
+        </div>
+    </div>
+
+    <div id="toast-container"></div>
+
+    <div id="admin-modal" class="modal hidden">
+        <div class="modal-content glass-panel">
+            <button class="close-modal"><i class="fa-solid fa-xmark"></i></button>
+            <h3><i class="fa-solid fa-user-shield"></i> Admin Access</h3>
+            <div class="input-group">
+                <input type="password" id="admin-pin" class="glass-input" placeholder="Enter Access Key">
+            </div>
+            <button id="btn-admin-login" class="glass-btn ripple"><i class="fa-solid fa-right-to-bracket"></i> Login</button>
+        </div>
+    </div>
+
+    <div id="email-reader-modal" class="modal hidden">
+        <div class="modal-content glass-panel reader-panel">
+            <button class="close-modal"><i class="fa-solid fa-xmark"></i></button>
+            <h3 id="reader-subject">Subject</h3>
+            <div class="reader-meta">
+                <span id="reader-sender"><i class="fa-solid fa-user"></i> Sender</span>
+                <span id="reader-time"><i class="fa-solid fa-clock"></i> Time</span>
+            </div>
+            <div class="reader-tabs">
+                <button class="tab-btn active" data-target="html-preview">HTML</button>
+                <button class="tab-btn" data-target="text-preview">Text</button>
+            </div>
+            <div id="html-preview" class="reader-body tab-content active"></div>
+            <div id="text-preview" class="reader-body tab-content hidden"></div>
+        </div>
+    </div>
+
+    <nav class="navbar glass-panel sticky">
+        <div class="logo" id="logo" title="TempMail Premium">
+            <i class="fa-solid fa-envelope-open-text"></i> TempMail
+        </div>
+        <div class="nav-links">
+            <button class="nav-btn active" data-target="home"><i class="fa-solid fa-house"></i> <span class="nav-text">Home</span></button>
+            <button class="nav-btn" data-target="custom"><i class="fa-solid fa-pen-nib"></i> <span class="nav-text">Custom</span></button>
+            <button class="nav-btn" data-target="inbox"><i class="fa-solid fa-inbox"></i> <span class="nav-text">Inbox</span></button>
+            <button class="nav-btn" data-target="history"><i class="fa-solid fa-clock-rotate-left"></i> <span class="nav-text">History</span></button>
+            <button class="nav-btn" data-target="settings"><i class="fa-solid fa-gear"></i> <span class="nav-text">Settings</span></button>
+        </div>
+    </nav>
+
+    <main class="container">
+        <section id="home" class="page-section active">
+            <div class="glass-panel card fade-in">
+                <h2><i class="fa-solid fa-bolt"></i> Generate TempMail</h2>
+                <div class="email-display">
+                    <input type="text" id="current-email" class="glass-input" readonly placeholder="No email generated...">
+                    <button id="btn-copy" class="glass-btn icon-btn ripple"><i class="fa-solid fa-copy"></i></button>
+                </div>
+                <div class="action-row">
+                    <button id="btn-generate" class="glass-btn ripple"><i class="fa-solid fa-rotate"></i> Generate New</button>
+                    <button id="btn-delete-email" class="glass-btn danger ripple"><i class="fa-solid fa-trash"></i> Delete</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="custom" class="page-section hidden">
+            <div class="glass-panel card fade-in">
+                <h2><i class="fa-solid fa-pen-to-square"></i> Custom TempMail</h2>
+                <div class="input-group">
+                    <input type="text" id="custom-username" class="glass-input" placeholder="Username (e.g. admin)">
+                </div>
+                <button id="btn-custom-create" class="glass-btn ripple"><i class="fa-solid fa-plus"></i> Create Custom Email</button>
+            </div>
+        </section>
+
+        <section id="inbox" class="page-section hidden">
+            <div class="glass-panel card fade-in">
+                <div class="inbox-header">
+                    <h2><i class="fa-solid fa-inbox"></i> Inbox</h2>
+                    <div class="inbox-actions">
+                        <button id="btn-refresh" class="glass-btn icon-btn ripple"><i class="fa-solid fa-rotate-right"></i></button>
+                    </div>
+                </div>
+                <input type="text" id="search-inbox" class="glass-input search-bar" placeholder="Search subject or sender...">
+                
+                <div id="inbox-list" class="inbox-list">
+                    <div class="empty-state">
+                        <i class="fa-solid fa-envelope-open"></i>
+                        <p>Inbox is empty</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="history" class="page-section hidden">
+            <div class="glass-panel card fade-in">
+                <h2><i class="fa-solid fa-clock-rotate-left"></i> Email History</h2>
+                <ul id="history-list" class="history-list"></ul>
+                <button id="btn-clear-history" class="glass-btn danger ripple" style="margin-top: 15px;"><i class="fa-solid fa-trash"></i> Clear History</button>
+            </div>
+        </section>
+
+        <section id="settings" class="page-section hidden">
+            <div class="glass-panel card fade-in">
+                <h2><i class="fa-solid fa-gear"></i> Settings & About</h2>
+                <div class="setting-item">
+                    <span><i class="fa-solid fa-rotate"></i> Auto Refresh Inbox (15s)</span>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="toggle-autorefresh">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+                <hr class="glass-divider">
+                <div class="about-info">
+                    <h3>About</h3>
+                    <p><i class="fa-solid fa-code"></i> Developer: faisdobleng</p>
+                    <p><i class="fa-solid fa-code-branch"></i> Version 1.0</p>
+                    <p>Premium static temporary email service using Glassmorphism UI.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="admin-dash" class="page-section hidden">
+            <div class="glass-panel card fade-in border-accent">
+                <h2><i class="fa-solid fa-chart-line"></i> Admin Dashboard</h2>
+                <div class="stats-grid">
+                    <div class="stat-box glass-panel">
+                        <i class="fa-solid fa-users"></i>
+                        <h4>Active Users</h4>
+                        <p>Static Mode</p>
+                    </div>
+                    <div class="stat-box glass-panel">
+                        <i class="fa-solid fa-server"></i>
+                        <h4>Server Status</h4>
+                        <p class="text-success">Online</p>
+                    </div>
+                </div>
+                <div class="setting-item" style="margin-top: 20px;">
+                    <span><i class="fa-solid fa-lock"></i> Maintenance Mode</span>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="toggle-maintenance">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+                <button id="btn-admin-logout" class="glass-btn danger ripple" style="margin-top: 20px;"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+            </div>
+        </section>
+    </main>
+
+    <footer class="glass-panel footer sticky-bottom">
+        <p>Developer faisdobleng | Version 1.0 | All Rights Reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
